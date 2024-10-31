@@ -1,7 +1,7 @@
 ---
-title: N8n Free
+title: N8n Free use with Supebase
 emoji: ⚡
-colorFrom: red
+colorFrom: blue
 colorTo: gray
 sdk: docker
 pinned: false
