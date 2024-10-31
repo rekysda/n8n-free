@@ -1,5 +1,5 @@
 # version: "3.8"
-services:
+# services:
   n8n:
     image: docker.n8n.io/n8nio/n8n:1.64.3
     restart: always
