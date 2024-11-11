@@ -1,5 +1,5 @@
 ---
-title: N8n Free use with Supebase
+title: N8n
 emoji: ⚡
 colorFrom: blue
 colorTo: gray
