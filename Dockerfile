@@ -55,5 +55,6 @@ RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
 WORKDIR /data
 
 # Start n8n
+
+CMD ["nslookup ", "graph.facebook.com"]
 CMD ["n8n", "start"]
-CMD ["sudo", "ping", "8.8.8.8"]
