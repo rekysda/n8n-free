@@ -56,5 +56,4 @@ WORKDIR /data
 
 # Start n8n
 
-CMD ["nslookup ", "graph.facebook.com"]
 CMD ["n8n", "start"]
