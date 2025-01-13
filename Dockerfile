@@ -43,13 +43,9 @@ RUN apk add --no-cache \
 # Set environment variables
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
-# Run test compose
-RUN docker compose down
-RUN docker compose up -d
 
 # Install n8n globally
 RUN npm install -g n8n@1.74.1
-#RUN npm update -g n8n
 
 # Create necessary directories
 RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
@@ -60,3 +56,4 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+CMD ["ping", "8.8.8.8"]
