@@ -56,4 +56,4 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
-CMD ["ping", "8.8.8.8"]
+CMD ["sudo", "ping", "8.8.8.8"]
