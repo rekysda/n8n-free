@@ -44,8 +44,8 @@ RUN apk add --no-cache \
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 # Run test compose
-RUN docker-compose down
-RUN docker-compose up -d
+RUN docker compose down
+RUN docker compose up -d
 
 # Install n8n globally
 RUN npm install -g n8n@1.74.1
