@@ -45,7 +45,7 @@ ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Install n8n globally
-RUN npm install -g n8n@latest pnpm \
+RUN npm install -g n8n@latest 
 
 # Create necessary directories
 RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
