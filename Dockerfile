@@ -3,6 +3,14 @@ FROM node:18-alpine
 # Set user to root for installation
 USER root
 
+# Install ffmpeg
+RUN apt-get update && \
+    apt-get install -y ffmpeg && \
+    apt-get clean
+
+# Set user to root for installation
+USER root
+
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
@@ -45,7 +53,7 @@ ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Install n8n globally
-RUN npm install -g n8n@1.88.0 
+RUN npm install -g n8n@1.89.2 
 
 # Create necessary directories
 RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
