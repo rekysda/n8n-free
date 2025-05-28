@@ -39,7 +39,8 @@ RUN apk add --no-cache \
     pango-dev \
     chromium \
     postgresql-client \
-    ffmpeg
+    ffmpeg \
+    yt-dlp
 
 # Set environment variables
 ENV PUPPETEER_SKIP_DOWNLOAD=true
