@@ -41,7 +41,7 @@ RUN apk add --no-cache \
     postgresql-client \
     ffmpeg \
     fontconfig \ # 关键：添加 fontconfig
-    font-dejavu \  # 可选：添加一些默认字体
+    dejavu-fonts \  # 可选：添加一些默认字体
     yt-dlp
 
 # Install custom fonts
@@ -65,3 +65,4 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+
