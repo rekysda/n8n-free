@@ -29,8 +29,8 @@ RUN apk add --no-cache git python3 py3-pip make g++ build-base cairo-dev pango-d
 
 # Install custom fonts
 RUN mkdir -p /usr/share/fonts/truetype/custom
-COPY /fonts/HanyiSentyPagoda_Regular.ttf /usr/share/fonts/truetype/custom/
-RUN chmod 644 /usr/share/fonts/truetype/custom/HanyiSentyPagoda_Regular.ttf # 确保字体文件具有读取权限
+COPY ./fonts/HanyiSentyPagoda Regular.ttf /usr/share/fonts/truetype/custom/
+RUN chmod 644 /usr/share/fonts/truetype/custom/HanyiSentyPagoda Regular.ttf # 确保字体文件具有读取权限
 RUN fc-cache -f -v
 
 # Set environment variables
