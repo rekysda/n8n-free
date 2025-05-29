@@ -1,8 +1,5 @@
 FROM node:18-alpine
 
-# Set user to root for installation
-USER root
-
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
@@ -33,6 +30,7 @@ RUN apk add --no-cache git python3 py3-pip make g++ build-base cairo-dev pango-d
 # Install custom fonts
 RUN mkdir -p /usr/share/fonts/truetype/custom
 COPY ./fonts/HanyiSentyPagoda_Regular.ttf /usr/share/fonts/truetype/custom/
+RUN chmod 644 /usr/share/fonts/truetype/custom/HanyiSentyPagoda_Regular.ttf # 确保字体文件具有读取权限
 RUN fc-cache -f -v
 
 # Set environment variables
@@ -43,13 +41,23 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 RUN npm install -g n8n@1.94.0
 
 # Create necessary directories
-RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
-    && chmod -R 777 $BASE_PATH
+RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH
+
+# Chown the directories to the n8n user (if n8n has a specific user)
+# If n8n doesn't have a specific user, you can remove this section
+RUN addgroup -g 1000 n8n && \
+    adduser -u 1000 -G n8n -s /bin/sh -D n8n
+
+RUN chown -R n8n:n8n $BASE_PATH
+
+# Switch to the n8n user.  If n8n doesn't have a user, remove this.
+USER n8n
 
 # Set working directory
 WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+
 
 
