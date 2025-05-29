@@ -1,5 +1,8 @@
 FROM node:18-alpine
 
+# Set user to root for installation
+USER root
+
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
@@ -24,19 +27,20 @@ ARG DB_POSTGRESDB_PORT=$DB_POSTGRESDB_PORT
 ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
 
-# Change Alpine mirror - Using Aliyun mirror for faster downloads in China
-RUN echo "http://mirrors.aliyun.com/alpine/v3.18/main" > /etc/apk/repositories && \
-    echo "http://mirrors.aliyun.com/alpine/v3.18/community" >> /etc/apk/repositories
-
 # Install system dependencies
-RUN apk update || echo "apk update failed" && exit 1
-RUN apk add --no-cache --update-cache git python3 py3-pip make g++ build-base cairo-dev pango-dev chromium postgresql-client ffmpeg fontconfig dejavu-fonts yt-dlp || echo "apk add failed" && exit 1
-
-# Install custom fonts
-RUN mkdir -p /usr/share/fonts/truetype/custom
-COPY ./fonts/HanyiSentyPagoda_Regular.ttf /usr/share/fonts/truetype/custom/
-RUN chmod 644 /usr/share/fonts/truetype/custom/HanyiSentyPagoda_Regular.ttf # 确保字体文件具有读取权限
-RUN fc-cache -f -v
+RUN apk add --no-cache \
+    git \
+    python3 \
+    py3-pip \
+    make \
+    g++ \
+    build-base \
+    cairo-dev \
+    pango-dev \
+    chromium \
+    postgresql-client \
+    ffmpeg \
+    yt-dlp
 
 # Set environment variables
 ENV PUPPETEER_SKIP_DOWNLOAD=true
@@ -46,22 +50,15 @@ ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 RUN npm install -g n8n@1.94.0
 
 # Create necessary directories
-RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH
-
-# Add group and user.  Using a different UID/GID to avoid conflicts.
-RUN addgroup -g 1001 n8n && \
-    adduser -u 1001 -G n8n -s /bin/sh -D n8n
-
-RUN chown -R n8n:n8n $BASE_PATH
-
-# Switch to the n8n user.
-USER n8n
+RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
+    && chmod -R 777 $BASE_PATH
 
 # Set working directory
 WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+
 
 
 
