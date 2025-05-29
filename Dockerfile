@@ -28,21 +28,7 @@ ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
 
 # Install system dependencies
-RUN apk add --no-cache \
-    git \
-    python3 \
-    py3-pip \
-    make \
-    g++ \
-    build-base \
-    cairo-dev \
-    pango-dev \
-    chromium \
-    postgresql-client \
-    ffmpeg \
-    fontconfig \ # 关键：添加 fontconfig
-    dejavu-fonts \  # 可选：添加一些默认字体
-    yt-dlp
+RUN apk add --no-cache git python3 py3-pip make g++ build-base cairo-dev pango-dev chromium postgresql-client ffmpeg fontconfig dejavu-fonts yt-dlp
 
 # Install custom fonts
 RUN mkdir -p /usr/share/fonts/truetype/custom
@@ -65,4 +51,5 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+
 
