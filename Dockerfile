@@ -24,8 +24,13 @@ ARG DB_POSTGRESDB_PORT=$DB_POSTGRESDB_PORT
 ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
 
+# Change Alpine mirror - Using Aliyun mirror for faster downloads in China
+RUN echo "http://mirrors.aliyun.com/alpine/v3.18/main" > /etc/apk/repositories && \
+    echo "http://mirrors.aliyun.com/alpine/v3.18/community" >> /etc/apk/repositories
+
 # Install system dependencies
-RUN apk update && apk add --no-cache git python3 py3-pip make g++ build-base cairo-dev pango-dev chromium postgresql-client ffmpeg fontconfig dejavu-fonts yt-dlp
+RUN apk update || echo "apk update failed" && exit 1
+RUN apk add --no-cache git python3 py3-pip make g++ build-base cairo-dev pango-dev chromium postgresql-client ffmpeg fontconfig dejavu-fonts yt-dlp || echo "apk add failed" && exit 1
 
 # Install custom fonts
 RUN mkdir -p /usr/share/fonts/truetype/custom
@@ -57,6 +62,7 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+
 
 
 
