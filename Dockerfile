@@ -2,8 +2,6 @@ FROM node:18-alpine
 
 # Set user to root for installation
 USER root
-RUN mkdir -p /home/user/downloads && \
-    chown -R user:user /home/user/downloads
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
