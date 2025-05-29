@@ -1,8 +1,6 @@
 FROM node:18-alpine
-
 # Set user to root for installation
 USER root
-
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
@@ -26,7 +24,6 @@ ARG DB_POSTGRESDB_DATABASE=$DB_POSTGRESDB_DATABASE
 ARG DB_POSTGRESDB_PORT=$DB_POSTGRESDB_PORT
 ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
-
 # Install system dependencies
 RUN apk add --no-cache \
     git \
@@ -40,27 +37,22 @@ RUN apk add --no-cache \
     chromium \
     postgresql-client \
     ffmpeg \
+    fontconfig \ # 关键：添加 fontconfig
     ttf-dejavu \  # 可选：添加一些默认字体
     yt-dlp
 # Install custom fonts
 RUN mkdir -p /usr/share/fonts/truetype/custom
 COPY ./fonts/HanyiSentyPagoda_Regular.ttf /usr/share/fonts/truetype/custom/
 RUN fc-cache -f -v
-
 # Set environment variables
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
-
 # Install n8n globally
-RUN npm install -g n8n@1.94.0 
-
+RUN npm install -g n8n@1.94.0
 # Create necessary directories
 RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
     && chmod -R 777 $BASE_PATH
-
 # Set working directory
 WORKDIR /data
-
 # Start n8n
-
 CMD ["n8n", "start"]
