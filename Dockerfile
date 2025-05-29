@@ -24,13 +24,7 @@ ARG DB_POSTGRESDB_PORT=$DB_POSTGRESDB_PORT
 ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
 
-# Explicitly set DNS server
-RUN echo "nameserver 8.8.8.8" > /etc/resolv.conf
-
 # Change Alpine mirror - Using Aliyun mirror for faster downloads in China
-# You can also try other mirrors if Aliyun fails:
-# http://dl-cdn.alpinelinux.org/alpine/v3.18/main
-# http://dl-cdn.alpinelinux.org/alpine/v3.18/community
 RUN echo "http://mirrors.aliyun.com/alpine/v3.18/main" > /etc/apk/repositories && \
     echo "http://mirrors.aliyun.com/alpine/v3.18/community" >> /etc/apk/repositories
 
@@ -68,6 +62,7 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
+
 
 
 
