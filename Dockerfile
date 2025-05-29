@@ -41,13 +41,13 @@ RUN apk add --no-cache \
     postgresql-client \
     ffmpeg \
     yt-dlp
-RUN mkdir -p /usr/share/fonts/truetype/custom
-COPY ./fonts/HanyiSentyPagoda_Regular.ttf /usr/share/fonts/truetype/custom/
-RUN fc-cache -f -v
+
 # Set environment variables
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
-
+RUN mkdir -p /usr/share/fonts/truetype/custom
+COPY ./fonts/HanyiSentyPagoda_Regular.ttf /usr/share/fonts/truetype/custom/
+RUN fc-cache -f -v
 # Install n8n globally
 RUN npm install -g n8n@1.94.0 
 
