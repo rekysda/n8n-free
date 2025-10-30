@@ -27,6 +27,8 @@ ARG DB_POSTGRESDB_DATABASE=$DB_POSTGRESDB_DATABASE
 ARG DB_POSTGRESDB_PORT=$DB_POSTGRESDB_PORT
 ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
+ARG NODE_FUNCTION_ALLOW_BUILTIN=*
+ARG NODE_FUNCTION_ALLOW_EXTERNAL=*
 
 # Install system dependencies
 RUN apk add --no-cache \
@@ -48,9 +50,10 @@ ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
 # Install n8n globally
-RUN npm install -g n8n@1.115.3
-# Create necessary directories
-RUN mkdir -p $DATABASE_PATH $CONFIG_PATH $WORKFLOWS_PATH $LOGS_PATH \
+RUN npm install -g n8n@1.117.3
+
+# Create necessary directories (<<<<< this is the line that was modified)
+RUN mkdir -p $BASE_PATH \
     && chmod -R 777 $BASE_PATH
 
 # Set working directory
