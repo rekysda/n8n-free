@@ -61,12 +61,3 @@ WORKDIR /data
 
 # Start n8n
 CMD ["n8n", "start"]
-
-
-
-
-
-
-
-
-
