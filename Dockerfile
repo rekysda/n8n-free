@@ -49,6 +49,10 @@ RUN apk add --no-cache \
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
+# 👇 添加这两行，确保权限注入到运行环境中
+ENV NODE_FUNCTION_ALLOW_BUILTIN=crypto
+ENV NODE_FUNCTION_ALLOW_EXTERNAL=crypto
+
 # Install n8n globally
 RUN npm install -g n8n@2.10.4
 
