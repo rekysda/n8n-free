@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:20-bookworm-slim
 
 # Set user to root for installation
 USER root
@@ -31,19 +31,17 @@ ARG NODE_FUNCTION_ALLOW_BUILTIN=*
 ARG NODE_FUNCTION_ALLOW_EXTERNAL=*
 
 
-RUN apk add --no-cache \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     python3 \
-    py3-pip \
-    make \
-    g++ \
-    build-base \
-    cairo-dev \
-    pango-dev \
+    python3-pip \
+    build-essential \
+    libcairo2-dev \
+    libpango1.0-dev \
     chromium \
     postgresql-client \
     ffmpeg \
-    yt-dlp
+    && pip3 install yt-dlp --break-system-packages
 
 # Set environment variables
 ENV PUPPETEER_SKIP_DOWNLOAD=true
