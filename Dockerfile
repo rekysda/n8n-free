@@ -54,7 +54,7 @@ ENV NODE_FUNCTION_ALLOW_BUILTIN=crypto
 ENV NODE_FUNCTION_ALLOW_EXTERNAL=crypto
 
 # Install n8n globally
-RUN npm install -g n8n@2.14.2
+RUN npm install -g n8n@2.13.2
 
 # Create necessary directories (<<<<< this is the line that was modified)
 RUN mkdir -p $BASE_PATH \
