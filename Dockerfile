@@ -1,7 +1,8 @@
-FROM node:24-alpine
+FROM node:20-alpine
 
 # Set user to root for installation
 USER root
+
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
@@ -29,8 +30,7 @@ ARG DB_POSTGRESDB_USER=$DB_POSTGRESDB_USER
 ARG DB_POSTGRESDB_PASSWORD=$DB_POSTGRESDB_PASSWORD
 ARG NODE_FUNCTION_ALLOW_BUILTIN=*
 ARG NODE_FUNCTION_ALLOW_EXTERNAL=*
-
-
+# Install system dependencies
 RUN apk add --no-cache \
     git \
     python3 \
