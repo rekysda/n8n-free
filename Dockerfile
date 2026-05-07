@@ -3,6 +3,12 @@ FROM node:24-alpine
 # Set user to root for installation
 USER root
 
+# Gunakan image resmi Nginx sebagai basis
+FROM nginx:alpine
+
+# Salin file konfigurasi kamu ke dalam image
+COPY nginx.conf /etc/nginx/nginx.conf
+
 # Arguments that can be passed at build time
 ARG N8N_PATH=/usr/local/lib/node_modules/n8n
 ARG BASE_PATH=/root/.n8n
